@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon-rounded-1.svg" />
+  <title>SMS-команды - BeeHAPPY</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+  <load ="partials/header.html" />
+
+  <main class="main-content">
+    <section class="bh-sms-wrapper">
+      <h1 class="bh-title">SMS-команды для управления монитором медосбора</h1>
+
+      <!-- Таблица SMS-команд -->
+      <div class="bh-table-container">
+        <table class="bh-table">
+          <thead>
+            <tr>
+              <th>Команда</th>
+              <th>Описание и назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Команда"><code class="bh-code">sms</code></td>
+              <td data-label="Описание">Отправить SMS с последними данными на мобильный номер владельца.</td>
+            </tr>
+            <tr>
+              <td data-label="Команда"><code class="bh-code">tare1</code></td>
+              <td data-label="Описание">Тарирование датчика веса. Указывает устройству, что на весах находится пустая тара (улей), и сбрасывает значение на ноль.</td>
+            </tr>
+            <tr>
+              <td data-label="Команда"><code class="bh-code">ussd *---#</code></td>
+              <td data-label="Описание">USSD-код вашего GSM-оператора для проверки баланса счёта.</td>
+            </tr>
+            <tr>
+              <td data-label="Команда"><code class="bh-code">tel 380xxxxxxxxx</code></td>
+              <td data-label="Описание">Записать в память устройства номер телефона владельца.</td>
+            </tr>
+            <tr>
+              <td data-label="Команда"><code class="bh-code">d1=10</code></td>
+              <td data-label="Описание">Период сна в эко-режиме, в минутах (доступные значения: <strong>10, 15, 20, 30, 60</strong>).</td>
+            </tr>
+
+            <!-- Сервисные команды -->
+            <tr class="bh-row-warning">
+              <td data-label="Команда"><code class="bh-code">ascale1 0</code></td>
+              <td data-label="Описание">
+                <span class="bh-badge-warn">Сервисная команда</span>
+                Задать начальную точку характеристики датчика веса (на весах должна находиться пустая тара). Без крайней необходимости не используйте.
+              </td>
+            </tr>
+            <tr class="bh-row-warning">
+              <td data-label="Команда"><code class="bh-code">ascale1 xxx.xx</code></td>
+              <td data-label="Описание">
+                <span class="bh-badge-warn">Сервисная команда</span>
+                Задать вторую точку характеристики датчика веса (на весах должен находиться известный груз в кг). Без крайней необходимости не используйте.
+              </td>
+            </tr>
+            <tr class="bh-row-warning">
+              <td data-label="Команда"><code class="bh-code">vcc +x.xx</code></td>
+              <td data-label="Описание">
+                <span class="bh-badge-warn">Сервисная команда</span>
+                Коррекция измеряемого значения напряжения питания, В (положительное или отрицательное значение). Без крайней необходимости не используйте.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Блок с инструкцией и макетом личного кабинета -->
+      <div class="bh-info-box">
+        <h2>Пояснение SMS-сообщений от устройства BH-1</h2>
+        <p>
+          Владелец устройства получает SMS согласно расписанию:
+          <strong>07:00</strong> (утро), <strong>15:00</strong> (день),
+          <strong>21:00</strong> (вечер).
+          Чтобы записать собственный номер, отправьте на номер устройства SMS формата
+          <code class="bh-code">tel 380671111111</code>.
+        </p>
+
+        <h3>Настройка часового пояса в личном кабинете:</h3>
+        <ol class="bh-steps">
+          <li>Нажмите кнопку <strong>Контроллеры</strong> (1).</li>
+          <li>Выберите в соответствующем поле свой <strong>часовой пояс</strong> (2).</li>
+          <li>Нажмите кнопку <strong>Сохранить</strong> (3).</li>
+        </ol>
+        <p class="bh-note">* По умолчанию эти настройки уже выполнены перед отправкой устройства клиенту.</p>
+
+        <!-- HTML-макет интерфейса личного кабинета -->
+        <div class="bh-ui-mockup">
+          <aside class="bh-ui-sidebar">
+            <div class="bh-ui-logo">
+              <span class="bh-ui-logo-icon">🐝</span>
+              <div>
+                <strong>BeeHAPPY</strong>
+                <small>МОНИТОРИНГ МЕДОСБОРА</small>
+              </div>
+            </div>
+            <div class="bh-ui-user">
+              <span>Добро пожаловать</span>
+              <strong>demo</strong>
+            </div>
+            <ul class="bh-ui-menu">
+              <li>📄 Страницы</li>
+              <li>📍 Объекты</li>
+              <li class="is-active">
+                <span>🎛️ Контроллеры</span>
+                <span class="bh-step-pin">1</span>
+              </li>
+              <li>📝 Редактор страниц</li>
+              <li>🍯 Медосборы</li>
+            </ul>
+          </aside>
+
+          <div class="bh-ui-main">
+            <div class="bh-ui-topbar">
+              <span>☰</span>
+              <div class="bh-ui-top-icons">
+                <span class="bh-ui-bell">🔔 <i>0</i></span>
+                <span>👤 ▾</span>
+              </div>
+            </div>
+
+            <div class="bh-ui-body">
+              <div class="bh-ui-page-title">Контроллеры</div>
+
+              <div class="bh-ui-card">
+                <div class="bh-ui-card-header">📝 Мои контроллеры</div>
+
+                <div class="bh-ui-table-scroll">
+                  <table class="bh-ui-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>IMEI</th>
+                        <th>Название</th>
+                        <th>Объект</th>
+                        <th>Тип</th>
+                        <th>Часовой пояс</th>
+                        <th colspan="3">Действия</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td></td>
+                        <td><input type="text" class="bh-ui-input bh-w-imei" readonly></td>
+                        <td><input type="text" class="bh-ui-input bh-w-name" readonly></td>
+                        <td>
+                          <select class="bh-ui-select">
+                            <option>Пасека1</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="bh-ui-select">
+                            <option>-</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="bh-ui-select">
+                            <option>Europe/Kiev</option>
+                          </select>
+                        </td>
+                        <td colspan="3">
+                          <span class="bh-ui-btn bh-ui-btn-green">Создать</span>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>246</td>
+                        <td><input type="text" class="bh-ui-input bh-w-imei" value="0000000000" readonly></td>
+                        <td><input type="text" class="bh-ui-input bh-w-name" value="Улей1" readonly></td>
+                        <td>
+                          <select class="bh-ui-select">
+                            <option>Пасека1</option>
+                          </select>
+                        </td>
+                        <td class="bh-ui-nowrap">BH-01</td>
+                        <td class="bh-ui-tz-cell">
+                          <div class="bh-ui-dropdown-wrap">
+                            <span class="bh-step-pin bh-pin-tz">2</span>
+                            <div class="bh-ui-select-active">
+                              <span>Europe/Kiev</span>
+                              <span>▾</span>
+                            </div>
+                            <ul class="bh-ui-dropdown-list">
+                              <li>Europe/Athens</li>
+                              <li>Europe/Berlin</li>
+                              <li>Europe/Bucharest</li>
+                              <li>Europe/Chisinau</li>
+                              <li>Europe/Istanbul</li>
+                              <li class="is-selected">Europe/Kiev</li>
+                            </ul>
+                          </div>
+                        </td>
+                        <td><span class="bh-ui-btn bh-ui-btn-light">Теги</span></td>
+                        <td class="bh-ui-save-cell">
+                          <span class="bh-step-pin bh-pin-save">3</span>
+                          <span class="bh-ui-btn bh-ui-btn-cyan">Сохранить</span>
+                        </td>
+                        <td><span class="bh-ui-btn bh-ui-btn-red">Удалить</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Схема расшифровки SMS с пояснениями -->
+      <div class="bh-sms-scheme">
+        <h3 class="bh-scheme-title">Пример расшифровки SMS-сообщения</h3>
+
+        <div class="bh-sms-raw">
+          <span class="bh-hl bh-hl-in">#1 H=52.62% t=23.02*C</span>
+          <span class="bh-hl bh-hl-out">t2=23.56*C</span>
+          <span class="bh-hl bh-hl-weight">m=2.00kg,</span>
+          <span class="bh-hl bh-hl-gsm">GSM=52%,</span>
+          <span class="bh-hl bh-hl-bat">U=88%,</span>
+          <span class="bh-hl bh-hl-day">dm=-0.00kg,</span>
+          <span class="bh-hl bh-hl-bal">8.00grn.</span>
+        </div>
+
+        <div class="bh-scheme-grid">
+          <div class="bh-scheme-item bh-hl-in">
+            <span class="bh-scheme-icon">🌡️</span>
+            <div class="bh-scheme-text">
+              <strong>Внутри: 23°C (52.6%)</strong>
+              <span><code>#1 H=... t=...</code> — температура и влажность в улье</span>
+            </div>
+          </div>
+
+          <div class="bh-scheme-item bh-hl-out">
+            <span class="bh-scheme-icon">🌤️</span>
+            <div class="bh-scheme-text">
+              <strong>На улице: 23.5°C</strong>
+              <span><code>t2=...</code> — температура окружающей среды</span>
+            </div>
+          </div>
+
+          <div class="bh-scheme-item bh-hl-weight">
+            <span class="bh-scheme-icon">⚖️</span>
+            <div class="bh-scheme-text">
+              <strong>Вес: 2 кг</strong>
+              <span><code>m=...</code> — общий вес улья на весах</span>
+            </div>
+          </div>
+
+          <div class="bh-scheme-item bh-hl-gsm">
+            <span class="bh-scheme-icon">📶</span>
+            <div class="bh-scheme-text">
+              <strong>GSM: 52%</strong>
+              <span><code>GSM=...</code> — уровень сигнала мобильной сети</span>
+            </div>
+          </div>
+
+          <div class="bh-scheme-item bh-hl-bat">
+            <span class="bh-scheme-icon">🔋</span>
+            <div class="bh-scheme-text">
+              <strong>АКБ: 88%</strong>
+              <span><code>U=...</code> — уровень заряда аккумулятора</span>
+            </div>
+          </div>
+
+          <div class="bh-scheme-item bh-hl-day">
+            <span class="bh-scheme-icon">📈</span>
+            <div class="bh-scheme-text">
+              <strong>За сутки: 0.00 кг</strong>
+              <span><code>dm=...</code> — изменение веса (привес) за сутки</span>
+            </div>
+          </div>
+
+          <div class="bh-scheme-item bh-hl-bal">
+            <span class="bh-scheme-icon">💰</span>
+            <div class="bh-scheme-text">
+              <strong>Баланс: 8 грн</strong>
+              <span><code>8.00grn</code> — остаток средств на SIM-карте</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <load ="partials/footer.html" />
+
+  <script type="module" src="../src/script.js"></script>
+  <script type="module" src="../src/main.js"></script>
+<script src="../src/js/language-switcher.js"></script>
+<script src="../src/js/header-language.js"></script>
+
+</body>
+</html>

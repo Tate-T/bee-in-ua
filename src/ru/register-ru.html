@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../img/favicon-rounded-1.svg" />
+    <title>Регистрация — BeeHAPPY</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <main class="auth-container register-page">
+        <div class="auth-card u-card">
+            <div class="auth-yellow-line"></div>
+
+            <h1 class="auth-title">Форма регистрации</h1>
+            <p class="auth-subtitle">Заполните форму регистрации, чтобы создать аккаунт в системе BeeHAPPY</p>
+
+            <form action="#" method="POST" class="auth-form">
+                <div class="form-field">
+                    <label for="reg-name" class="u-form-label">Ваше имя и фамилия</label>
+                    <input type="text" id="reg-name" name="name" class="u-form-input" placeholder="Введите имя" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="reg-phone" class="u-form-label">Номер телефона</label>
+                    <input type="tel" id="reg-phone" name="phone" class="u-form-input" placeholder="+38 (093) 000-00-00" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="reg-email" class="u-form-label">Адрес электронной почты</label>
+                    <input type="email" id="reg-email" name="email" class="u-form-input" placeholder="example@bee.in.ua" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="reg-password" class="u-form-label">Пароль</label>
+                    <input type="password" id="reg-password" name="password" class="u-form-input" placeholder="Минимум 6 символов" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="reg-password-confirm" class="u-form-label">Подтверждение пароля</label>
+                    <input type="password" id="reg-password-confirm" name="password_confirmation" class="u-form-input" placeholder="Повторите пароль" required>
+                </div>
+
+                <button type="submit" class="btn-submit-reg u-btn">Зарегистрироваться</button>
+            </form>
+
+            <div class="auth-footer">
+                <div class="auth-switch-text">
+                    Уже есть аккаунт?
+                    <a href="./login-ru.html" class="auth-link">Войти</a>
+                </div>
+
+                <a href="./index-ru.html" class="auth-logo-link" title="На главную">
+                    <img src="../img/fon/logo-beehappy.svg" alt="BeeHAPPY" class="auth-footer-logo">
+                </a>
+            </div>
+        </div>
+    </main>
+  <script type="module" src="../src/script.js"></script>
+  <script type="module" src="../src/main.js"></script>
+<script src="../src/js/language-switcher.js"></script>
+<script src="../src/js/header-language.js"></script>
+</body>
+
+</html>
