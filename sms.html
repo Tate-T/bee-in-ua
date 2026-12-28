@@ -4,56 +4,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="/bee-in-ua/assets/favicon-rounded-1-e691db06.svg" />
+    <link rel="icon" type="image/svg+xml" href="/bee-in-ua/assets/favicon-rounded-1-8db6cf86.svg" />
   <title>SMS-команди - BeeHAPPY</title>
   
-    <script type="module" crossorigin src="/bee-in-ua/assets/main-6e89df82.js"></script>
-    <link rel="stylesheet" href="/bee-in-ua/assets/main-971d4ace.css">
+    <script type="module" crossorigin src="/bee-in-ua/assets/main-11893078.js"></script>
+    <link rel="stylesheet" href="/bee-in-ua/assets/main-9f1f3669.css">
   </head>
 
 <body>
 
-  <header class="main-header">
+  
+<header class="main-header">
     <div class="container">
+
         <!-- Логотип -->
-        <a href="./index.html" class="logo">
-            <img class="heder-logo" src="/bee-in-ua/assets/logo-beehappy-109da64d.svg" alt="BeeHAPPY Логотип">
+        <a href="./index.html" class="logo" data-page="index">
+            <img class="heder-logo" src="/bee-in-ua/assets/logo-beehappy-3406e315.svg" alt="BeeHAPPY">
         </a>
-        
-        <!-- Перемикач мов (видимий на всіх екранах) -->
+
+        <!-- Переключатель языков -->
         <ul class="lang-switcher">
-            <li class="leng-item"><button class="lang-btn active">UA</button></li>
-            <li class="leng-item"><button class="lang-btn">RU</button></li>
-            <li class="leng-item"><button class="lang-btn">EN</button></li>
+            <li class="leng-item">
+                <button class="lang-btn" data-lang="ua" type="button">UA</button>
+            </li>
+
+            <li class="leng-item">
+                <button class="lang-btn" data-lang="ru" type="button">RU</button>
+            </li>
+
+            <li class="leng-item">
+                <button class="lang-btn" data-lang="en" type="button" disabled title="Английская версия ещё не готова">EN</button>
+            </li>
         </ul>
 
-        <!-- Кнопка бургер-меню (для 320px і 768px) -->
-        <button class="burger-btn" aria-label="Відкрити меню" aria-expanded="false">
+        <!-- Кнопка бургер-меню -->
+        <button class="burger-btn"
+            aria-label="Открыть меню"
+            aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
         </button>
 
-        <!-- Єдиний блок меню (випадає на мобільних/планшетах, в рядок на десктопі) -->
+        <!-- Навигация -->
         <div class="header-menu-wrapper">
+
             <nav class="main-nav">
                 <ul class="main-list">
-                    <li class="main-item"><a class="main-link" href="./index.html">Головна</a></li>
-                    <li class="main-item"><a class="main-link" href="./price.html">Ціни</a></li>
-                    <li class="main-item"><a class="main-link" href="./sms.html">SMS-команди</a></li>
-                    <li class="main-item"><a class="main-link" href="./articles.html">Статті</a></li>
-                    <li class="main-item"><a class="main-link" href="./demo.html">Демо</a></li>
-                    <li class="main-item"><a class="main-link" href="./contacts.html">Контакти</a></li>
+
+                    <li class="main-item">
+                        <a class="main-link"
+                            href="./index.html"
+                            data-page="index"
+                            data-ua="Головна"
+                            data-ru="Главная">Головна</a>
+                    </li>
+
+                    <li class="main-item">
+                        <a class="main-link"
+                            href="./price.html"
+                            data-page="price"
+                            data-ua="Ціни"
+                            data-ru="Цены">Ціни</a>
+                    </li>
+
+                    <li class="main-item">
+                        <a class="main-link"
+                            href="./sms.html"
+                            data-page="sms"
+                            data-ua="SMS-команди"
+                            data-ru="SMS-команды">SMS-команди</a>
+                    </li>
+
+                    <li class="main-item">
+                        <a class="main-link"
+                            href="./articles.html"
+                            data-page="articles"
+                            data-ua="Статті"
+                            data-ru="Статьи">Статті</a>
+                    </li>
+
+                    <li class="main-item">
+                        <a class="main-link"
+                            href="./demo.html"
+                            data-page="demo"
+                            data-ua="Демо"
+                            data-ru="Демо">Демо</a>
+                    </li>
+
+                    <li class="main-item">
+                        <a class="main-link"
+                            href="./contacts.html"
+                            data-page="contacts"
+                            data-ua="Контакти"
+                            data-ru="Контакты">Контакти</a>
+                    </li>
+
                 </ul>
             </nav>
 
+            <!-- Авторизация -->
             <ul class="auth-buttons">
-                <li class="auth-item"><a class="btn-login" href="./cabinet.html">Увійти</a></li>
-                <li class="auth-item"><a class="btn-register" href="./register.html">Зареєструватися</a></li>
+
+                <li class="auth-item">
+                    <a class="btn-login"
+                        href="./cabinet.html"
+                        data-page="cabinet"
+                        data-ua="Увійти"
+                        data-ru="Войти">Увійти</a>
+                </li>
+
+                <li class="auth-item">
+                    <a class="btn-register"
+                        href="./register.html"
+                        data-page="register"
+                        data-ua="Зареєструватися"
+                        data-ru="Зарегистрироваться">Зареєструватися</a>
+                </li>
+
             </ul>
+
         </div>
     </div>
 </header>
+
 
   <main class="main-content">
     <section class="bh-sms-wrapper">
@@ -333,6 +407,8 @@
 
 <elevenlabs-convai agent-id="agent_4101m7r1f9x4fsjrqj16w1d27wa0"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
   
+ <script src="./src/js/language-switcher.js"></script>
+ <script src="./src/js/header-language.js"></script>
 </body>
 
 </html>
