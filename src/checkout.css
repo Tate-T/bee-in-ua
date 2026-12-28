@@ -1,0 +1,34 @@
+dialog.bh-check{margin:auto;padding:0;border:none;border-radius:22px;width:min(830px,95vw);max-height:94dvh;overflow:auto;background:#fff;color:#29251c;font:14px/1.4 system-ui,sans-serif;box-shadow:0 24px 90px #21160740;overscroll-behavior:contain}
+.bh-check *{box-sizing:border-box}
+.bh-check::backdrop{background:#211b15a3;backdrop-filter:blur(5px)}
+.bh-check .bh-head{display:flex;align-items:center;gap:13px;padding:20px 26px;border-bottom:1px solid #eee9df}
+.bh-head b{color:#955700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}
+.bh-check h2,.bh-check h3{font:700 22px/1.25 system-ui;margin:0;color:inherit;letter-spacing:-.55px}
+.bh-check h3{display:flex;align-items:center;gap:9px;font-size:17px;letter-spacing:-.3px}
+.bh-check i{display:grid;place-items:center;width:25px;height:25px;background:#ffce49;border-radius:50%;font:700 13px system-ui}
+.bh-check button{cursor:pointer;border:0;color:#302411}
+.bh-check .bh-head button{margin-left:auto;background:#f5f3ef;border-radius:50%;width:34px;height:34px;flex:none;font:24px/1 system-ui}
+.bh-body{display:grid;grid-template-columns:1.38fr 1fr}
+.bh-left,.bh-right{padding:25px;min-width:0}
+.bh-right{background:linear-gradient(145deg,#fff4ce,#fffbef 65%);display:flex;flex-direction:column}
+.bh-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bh-check fieldset{padding:19px 0 0;margin:20px 0 0;border:none;border-top:1px solid #eee9df;min-width:0}
+.bh-check label{display:block;margin-top:12px;font:600 13px system-ui;min-width:0}
+.bh-check span{color:#746a59;font:400 12px system-ui}
+.bh-check input,.bh-check textarea{display:block;margin-top:5px;width:100%;padding:10px 11px;border:1px solid #dcd8cf;border-radius:10px;background:white;color:#251f15;font:14px/1.4 system-ui}
+.bh-check textarea{resize:vertical;height:65px}
+.bh-check :is(input,textarea):focus{border-color:#de9400;outline:3px solid #ffbe192d}
+.bh-lines>div,.bh-sum{display:flex;align-items:center;gap:10px;margin-top:17px}
+.bh-lines img{width:45px;height:45px;object-fit:contain;border-radius:10px;background:white;padding:4px}
+.bh-lines em{font:650 14px system-ui;margin-left:auto;white-space:nowrap}
+.bh-sum{border-top:1px dashed #daca9d;padding-top:15px;justify-content:space-between;font-weight:600}
+.bh-sum strong{font:750 24px system-ui;letter-spacing:-.8px}
+.bh-basket{margin-bottom:22px}
+.bh-check small{margin-top:auto;font:13px/1.5 system-ui;color:#705322;padding:12px 0}
+.bh-check output:not(:empty){display:block;overflow-wrap:anywhere;margin-bottom:12px;font-weight:600}
+.bh-check button[type=submit]{width:100%;background:#ffbe13;font:700 15px system-ui;padding:15px;border-radius:12px;box-shadow:0 4px 10px #bd80001c}
+.bh-check button[type=submit]::after{content:'→';margin-left:12px}
+.bh-check button:hover{filter:brightness(.95)}
+.bh-check button:disabled{opacity:.6}
+@media(max-width:720px){.bh-body{display:block}.bh-check{max-width:500px}.bh-check .bh-head,.bh-left,.bh-right{padding:16px}.bh-check h2{font-size:18px}.bh-check input,.bh-check textarea{font-size:16px}.bh-basket{margin-bottom:2px}.bh-lines>div{margin-top:10px}.bh-check .bh-head{position:sticky;top:0;background:#fff;z-index:2}}
+@media(max-width:460px){.bh-pair{display:block}.bh-check .bh-head{gap:8px}.bh-check h2{font-size:16px}}
