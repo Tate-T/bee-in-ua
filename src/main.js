@@ -1,11 +1,9 @@
+import {checkout} from './checkout.js'
 // =====================================
 // ЯЗЫК САЙТА
 // =====================================
 
-const lang = document.documentElement.lang.toLowerCase().startsWith('ru')
-  ? 'ru'
-  : 'uk';
-
+const lang = document.documentElement.lang.startsWith("ru")?"ru":"uk";
 const translations = {
   uk: {
     price: 'Ціна:',
@@ -203,7 +201,7 @@ function initPriceCalculator() {
   });
 
   const formatPrice = (price) => price.toLocaleString(
-    lang === 'ru' ? 'ru-RU' : 'uk-UA'
+    lang
   );
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -340,60 +338,36 @@ function initPriceCalculator() {
     setQty(id, e.target.value);
   });
 
-  checkoutBtn?.addEventListener('click', () => {
-    const selected = products
-      .filter((p) => cart[p.id] > 0)
-      .map((p) =>
-        `${p.model} — ${cart[p.id]} ${t.items} = ${formatPrice(cart[p.id] * p.price)} грн.`
-      );
-
-    alert(
-      `${t.order}\n\n${selected.join('\n')}\n\n${t.total} ${grandTotalEl.textContent} грн.`
-    );
-  });
-
-  // =====================================
-  // БЫСТРЫЙ ЗАКАЗ
-  // =====================================
-
-  const modal = document.getElementById('quickOrderModal');
-  const openModalBtn = document.getElementById('openQuickOrderBtn');
-  const closeModalBtn = document.getElementById('closeQuickOrderBtn');
-  const quickOrderForm = document.getElementById('quickOrderForm');
-
-  openModalBtn?.addEventListener('click', () => {
-    modal?.classList.add('is-open');
-  });
-
-  closeModalBtn?.addEventListener('click', () => {
-    modal?.classList.remove('is-open');
-  });
-
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      modal.classList.remove('is-open');
-    }
-  });
-
-  quickOrderForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(quickOrderForm);
-
-    const selected = products
-      .filter((p) => cart[p.id] > 0)
-      .map((p) => `${p.model} — ${cart[p.id]} ${t.items}`);
-
-    alert(
-      `${t.thanks}, ${formData.get('name')}!\n\n` +
-      `${t.order}\n${selected.join('\n')}\n\n` +
-      `${t.sum} ${grandTotalEl.textContent} грн.\n\n` +
-      `${t.call} ${formData.get('phone')}.`
-    );
-
-    quickOrderForm.reset();
-    modal?.classList.remove('is-open');
-  });
+  const syncQty = () => products.forEach(p => setQty(p.id, document.getElementById('qty-'+p.id)?.value || 0));
+  window.addEventListener('pageshow',syncQty);
+  document.getElementById('checkoutBtn')?.addEventListener('click',syncQty,true);
+  checkout(products,cart,setQty,lang);
+  const pending = urlParams.get('qty')
+  if(pending && /^\d{1,3}(,\d{1,3}){6}$/.test(pending)){
+    pending.split(',').forEach((q,i)=>setQty(products[i].id,q))
+    const clean=new URL(location.href);clean.searchParams.delete('qty');history.replaceState(null,'',clean)
+  }
+  const setup=()=>{
+    const ru=location.pathname.endsWith('/ru/price-ru.html')
+    const base=new URL(ru?'../':'./',location.href)
+    document.documentElement.lang=lang
+    document.querySelectorAll('.lang-btn[data-lang]').forEach(btn=>{
+      if(btn.dataset.lang==='en'){btn.closest('li')?.remove();return}
+      btn.disabled=false;btn.removeAttribute('title')
+      const next=btn.dataset.lang==='ua'?'uk':btn.dataset.lang
+      btn.classList.toggle('active',next===lang)
+      btn.addEventListener('click',e=>{
+        e.preventDefault();e.stopImmediatePropagation()
+        if(next===lang)return
+        syncQty()
+        const u=new URL(next==='ru'?'ru/price-ru.html':'price.html',base)
+        if(selectedSet)u.searchParams.set('set',selectedSet)
+        u.searchParams.set('qty',products.map(p=>cart[p.id]).join(','))
+        location.assign(u)
+      },true)
+    })
+  }
+  if(document.readyState==='complete')setup();else window.addEventListener('load',setup,{once:true});
 }
 
 // =====================================
@@ -864,7 +838,7 @@ function initDemoHiveCharts() {
       const now = new Date();
 
       const timeStr = now.toLocaleTimeString(
-        lang === 'ru' ? 'ru-RU' : 'uk-UA',
+        lang,
         { hour: '2-digit', minute: '2-digit' }
       );
 
